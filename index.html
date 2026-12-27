@@ -16,7 +16,9 @@
   <style>
     html, body { margin: 0; height: 100%; background: #2b1f54; overflow: hidden; overscroll-behavior: none;
       -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
-    /* Игра занимает весь экран, кроме полос под вырезом камеры: Unity в браузере о вырезе не знает. */
+    /* Игра занимает весь экран, кроме полос под вырезом камеры. Переменные --safe-left и --safe-right,
+       из которых игра умеет брать эти отступы сама, здесь не заданы нарочно: отступ вышел бы двойным,
+       а нижний ряд гаража с ними на экране 844x390 уезжает за левый край. */
     #stage { position: fixed; top: 0; bottom: 0; left: env(safe-area-inset-left); right: env(safe-area-inset-right); }
     /* Unity сама ставит холсту размер, поэтому здесь нужен important. */
     #unity-canvas { display: block; width: 100% !important; height: 100% !important; outline: none; touch-action: none; }
@@ -47,7 +49,7 @@
   </div>
   <script>
     // Эти строки заполняет pack.mjs.
-    var build = {"version":"11","loader":"game/loader-b39181603180.loader.js","data":"game/data-44224c8cdf2b.data.unityweb","framework":"game/framework-36f608820e27.framework.js.unityweb","code":"game/code-101a66cf5809.wasm.unityweb"};
+    var build = {"version":"12","loader":"game/loader-31bdb2cb48c7.loader.js","data":"game/data-c7bab1a1269c.data.unityweb","framework":"game/framework-87759f157e31.framework.js.unityweb","code":"game/code-a3f82357caed.wasm.unityweb"};
     var note = document.getElementById("note");
     var canvas = document.getElementById("unity-canvas");
 
