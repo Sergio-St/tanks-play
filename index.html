@@ -14,8 +14,13 @@
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="icon" href="icons/icon-192.png">
   <style>
-    html, body { margin: 0; height: 100%; background: #2b1f54; overflow: hidden; overscroll-behavior: none;
+    /* Чёрный фон виден по краям экрана и сливается с рамкой телефона. */
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none;
       -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    /* iOS запускает установленное приложение ниже экрана на высоту строки состояния. Страница во весь экран
+       на части версий заставляет её исправиться. #stage от этой высоты не зависит: если iOS не послушается,
+       низ игры не обрежется. https://bugs.webkit.org/show_bug.cgi?id=313800 */
+    @media (display-mode: standalone), (display-mode: fullscreen) { html, body { height: 100vh; } }
     /* Игра занимает весь экран, кроме полос под вырезом камеры. Переменные --safe-left и --safe-right,
        из которых игра умеет брать эти отступы сама, здесь не заданы нарочно: отступ вышел бы двойным,
        а нижний ряд гаража с ними на экране 844x390 уезжает за левый край. */
@@ -29,7 +34,12 @@
     #bar { width: 0; height: 100%; background: #ffc83d; border-radius: 6px; }
     #note, #install { font-size: 16px; padding: 0 20px; max-width: 520px; }
     #install { display: none; font-weight: normal; }
-    #turn { display: none; z-index: 1; }
+    #turn { display: none; z-index: 2; }
+    #short { display: none; position: fixed; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 340px;
+      padding: 18px; border: 3px solid #fff3d6; border-radius: 16px; background: #2b1f54; color: #fff3d6;
+      font: bold 18px sans-serif; text-align: center; }
+    #short button { display: block; margin: 14px auto 0; padding: 12px 28px; border: 0; border-radius: 12px; background: #ffc83d;
+      color: #2b1f54; font: bold 18px sans-serif; }
     /* Клавиатура и мышь поворот не нужны, поэтому просим о нём только на сенсорном экране. */
     @media (orientation: portrait) and (pointer: coarse) { #turn { display: flex; } }
   </style>
@@ -42,6 +52,10 @@
     <div id="track"><div id="bar"></div></div>
     <div id="note">Loading...</div>
     <div id="install">To play without browser bars: Share, then Add to Home Screen. Progress there is separate from this page.</div>
+  </div>
+  <div id="short">
+    <div>The game is not full screen. Turn your phone upright and back to fix it.</div>
+    <button id="short-close">Play like this</button>
   </div>
   <div id="turn" class="cover">
     <img src="icons/icon-192.png" alt="">
@@ -64,6 +78,22 @@
     var installed = navigator.standalone || matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches;
     if ("standalone" in navigator && navigator.maxTouchPoints > 0 && !installed)
       document.getElementById("install").style.display = "block";
+    // Если iOS оставила внизу полосу, её убирает только поворот телефона, и только до следующего запуска.
+    var shortHint = document.getElementById("short");
+    var shortSeen = false;
+    function checkHeight() {
+      var cut = navigator.standalone && innerWidth > innerHeight && innerHeight < Math.min(screen.width, screen.height) - 30;
+      shortHint.style.display = cut && !shortSeen ? "block" : "none";
+    }
+    document.getElementById("short-close").onclick = function () {
+      shortSeen = true;
+      checkHeight();
+    };
+    // Первую секунду iOS ещё может выровнять высоту сама.
+    setTimeout(function () {
+      checkHeight();
+      addEventListener("resize", checkHeight);
+    }, 1500);
     // iOS иначе сдвигает и масштабирует страницу щипком.
     document.addEventListener("gesturestart", function (event) { event.preventDefault(); });
 
