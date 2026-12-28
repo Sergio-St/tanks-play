@@ -21,10 +21,9 @@
        на части версий заставляет её исправиться. #stage от этой высоты не зависит: если iOS не послушается,
        низ игры не обрежется. https://bugs.webkit.org/show_bug.cgi?id=313800 */
     @media (display-mode: standalone), (display-mode: fullscreen) { html, body { height: 100vh; } }
-    /* Игра занимает весь экран, кроме полос под вырезом камеры. Переменные --safe-left и --safe-right,
-       из которых игра умеет брать эти отступы сама, здесь не заданы нарочно: отступ вышел бы двойным,
-       а нижний ряд гаража с ними на экране 844x390 уезжает за левый край. */
-    #stage { position: fixed; top: 0; bottom: 0; left: env(safe-area-inset-left); right: env(safe-area-inset-right); }
+    /* Холст занимает весь экран, а отступы под вырез камеры игра читает отсюда и оставляет их кнопкам. */
+    :root { --safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px); }
+    #stage { position: fixed; inset: 0; }
     /* Unity сама ставит холсту размер, поэтому здесь нужен important. */
     #unity-canvas { display: block; width: 100% !important; height: 100% !important; outline: none; touch-action: none; }
     .cover { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -63,7 +62,7 @@
   </div>
   <script>
     // Эти строки заполняет pack.mjs.
-    var build = {"version":"12","loader":"game/loader-31bdb2cb48c7.loader.js","data":"game/data-c7bab1a1269c.data.unityweb","framework":"game/framework-87759f157e31.framework.js.unityweb","code":"game/code-a3f82357caed.wasm.unityweb"};
+    var build = {"version":"13","loader":"game/loader-9f6a3e44afb3.loader.js","data":"game/data-e80500ecd436.data.unityweb","framework":"game/framework-a97c611efb07.framework.js.unityweb","code":"game/code-87091688c397.wasm.unityweb"};
     var note = document.getElementById("note");
     var canvas = document.getElementById("unity-canvas");
 
