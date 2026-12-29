@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Tanks: карты</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0e12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tanks карты">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1a0e12;overscroll-behavior:none}@media(display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh!important}}</style>
+<script src="shell.js"></script>
+<style>
+*{box-sizing:border-box}
+body{color:#f6e7c1;font:18px/1.35 "Russo One",sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.sky{position:fixed;inset:0;background:linear-gradient(rgba(26,14,18,.25),rgba(26,14,18,.75)),url(battle/img/bg_desert.webp) center bottom/cover}
+main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:auto;
+  padding:calc(12px + var(--safe-t,0px)) calc(16px + var(--safe-r,0px)) calc(14px + var(--safe-b,0px)) calc(16px + var(--safe-l,0px))}
+h1{margin:0;font-size:40px;font-weight:400;line-height:1;color:#ffc62e;-webkit-text-stroke:9px #1a0e12;paint-order:stroke fill}
+nav{display:flex;gap:16px;width:min(720px,100%)}
+a{flex:1;display:flex;flex-direction:column;overflow:hidden;border:4px solid #1a0e12;border-radius:20px;background:#1a0e12;box-shadow:0 0 0 3px #f6e7c1;color:inherit;text-decoration:none;text-align:center}
+a:active{transform:scale(.98)}a:focus-visible{box-shadow:0 0 0 5px #fff}
+.pic{position:relative;height:clamp(96px,32vh,170px);background:center 72%/cover}
+.pic img{position:absolute;bottom:4px;height:88%}
+b{padding:9px 8px;background:#ffc62e;color:#1a0e12;font-size:24px;font-weight:400}
+small{padding:9px 12px 11px;font:500 15px/1.35 Rubik,sans-serif}
+#install{margin:0;max-width:640px;padding:8px 16px;border-radius:12px;background:rgba(26,14,18,.8);font:500 14px/1.4 Rubik,sans-serif;text-align:center}
+@media(orientation:portrait){nav{flex-direction:column}.pic{height:clamp(110px,19vh,170px)}}
+</style></head><body>
+<div class="sky"></div>
+<main>
+<h1>Tanks: карты</h1>
+<nav>
+<a href="pohod/index.html"><div class="pic" style="background-image:url(battle/img/bg_night.webp)"><img src="pohod/art/BossKettle.webp" alt="" style="left:50%;transform:translateX(-50%)"></div><b>Поход</b><small>Дорога с боссами, гараж и колода, которая растёт</small></a>
+<a href="battle/index.html"><div class="pic" style="background-image:url(battle/img/bg_jungle.webp)"><img src="battle/img/Face_Corsair.webp" alt="" style="left:8%"><img src="battle/img/Face_Aurora.webp" alt="" style="right:8%"></div><b>Быстрый бой</b><small>Одна дуэль: выберите танк, карты и соперника</small></a>
+</nav>
+<p id="install" hidden></p>
+</main>
+<script>
+(() => {
+  const note = document.getElementById("install");
+  if (matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches || navigator.standalone) return;
+  if ("standalone" in navigator && navigator.maxTouchPoints > 0) {
+    note.textContent = "Чтобы играть без панелей браузера: «Поделиться», затем «На экран „Домой“». Прогресс там отдельный, поэтому лучше сделать это сразу.";
+    note.hidden = false;
+  }
+  // На Android браузер сам говорит, что игру можно поставить.
+  addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    note.innerHTML = "<button style=\"padding:10px 20px;border:0;border-radius:10px;background:#f6e7c1;color:#1a0e12;font:17px 'Russo One',sans-serif\">Поставить на телефон</button>";
+    note.hidden = false;
+    note.firstChild.onclick = () => { e.prompt(); note.hidden = true; };
+  });
+})();
+</script>
+</body></html>

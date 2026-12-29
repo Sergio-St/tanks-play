@@ -16,6 +16,9 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || !url.href.startsWith(self.registration.scope))
     return;
+  // Карточная игра лежит внутри этого же адреса и хранит себя сама.
+  if (url.href.startsWith(self.registration.scope + "cards/"))
+    return;
   if (url.pathname.includes("/game/"))
     event.respondWith(fromStore(event));
   else

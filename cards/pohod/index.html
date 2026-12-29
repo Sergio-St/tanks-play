@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Новый поход Tanks</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0e12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tanks карты">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1a0e12;overscroll-behavior:none}@media(display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh!important}}</style>
+<script src="../shell.js"></script>
+
+<style>
+:root{color-scheme:dark;--ink:#1a0e12;--cream:#f6e7c1;--sun:#ffc62e;--dim:#c7b59a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);overscroll-behavior:none}
+body{color:var(--cream);font:16px/1.4 "Russo One","Arial Black",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{display:block;touch-action:none;outline:none}
+#map{position:fixed;inset:0;width:100%;height:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,canvas:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#top{position:fixed;left:0;right:0;top:0;padding:10px 12px 0;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#top>*{pointer-events:auto}
+#prizes{display:flex;flex:1;gap:6px;max-width:520px}
+#prizes button{flex:1;height:62px;padding:4px 2px;border:3px solid var(--cream);border-radius:12px;background:var(--ink);display:grid;justify-items:center;align-content:space-between}
+#prizes img{height:30px;max-width:44px;object-fit:contain;filter:brightness(0) invert(.36)}
+#prizes span{font-size:13px;line-height:1;color:var(--dim)}
+#prizes .got{background:var(--sun)}#prizes .got img{filter:none}#prizes .got span{color:var(--ink)}
+#prizes .pop{animation:pop .9s}
+@keyframes pop{30%{transform:scale(1.35) rotate(-5deg)}60%{transform:scale(.94) rotate(3deg)}}
+#all{height:62px;margin-left:auto;padding:0 12px;border:3px solid var(--ink);border-radius:12px;background:var(--cream);color:var(--ink);line-height:1.1}
+#card{position:fixed;left:8px;right:8px;bottom:8px;padding:14px 16px;background:var(--ink);border:4px solid var(--cream);border-radius:18px;max-height:64%;overflow:auto;animation:up .25s}
+.wide #card{left:auto;right:12px;bottom:12px;width:min(370px,46vw);max-height:calc(100% - 96px)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#card header{display:flex;gap:12px;align-items:center;padding-right:40px}
+#card header img{width:74px}
+h2{margin:0;font-size:25px;line-height:1.05;font-weight:400;color:var(--sun)}
+#card p{margin:8px 0 0;font-size:16px;font-family:var(--txt);line-height:1.4}
+#card header p{margin:3px 0 0;color:var(--dim);font-size:14px}
+#card .aim{font:18px/1.2 "Russo One",sans-serif;background:#3a2028;border-radius:10px;padding:9px 12px}
+#card .then{color:var(--dim)}#card .then b{color:var(--cream);font-weight:600}
+#card small{display:block;margin-top:9px;font:13px/1.35 var(--txt);color:var(--dim)}
+.x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.row button{flex:1;min-height:50px;padding:8px 14px;border-radius:13px;border:3px solid var(--cream);background:var(--ink);font-size:17px}
+.row .go{background:var(--sun);color:var(--ink);border-color:var(--sun);font-size:20px}
+.lock{flex:1;padding:12px;border-radius:12px;background:#33222a;color:var(--dim);text-align:center}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:14px;background:var(--ink);border:3px solid var(--sun);text-align:center;font-size:17px;pointer-events:none}
+#list{position:fixed;inset:0;overflow:auto;background:var(--ink);padding:18px 16px 40px;-webkit-overflow-scrolling:touch}
+#list>div{max-width:680px;margin:auto}
+#list h2{font-size:32px;padding-right:50px}
+#list>div>p{font:16px/1.45 var(--txt);color:var(--dim);margin:8px 0 0}
+#list .x{position:fixed;right:12px;top:12px;background:var(--cream);color:var(--ink);border-radius:12px}
+#list h3{margin:22px 0 8px;padding:8px 14px;border-radius:10px;background:var(--c);color:var(--ink);font-weight:400;font-size:19px}
+#list h3:nth-of-type(3),#list h3:nth-of-type(5){color:var(--cream)}
+#rows button{display:flex;width:100%;gap:12px;align-items:center;padding:8px 4px;border:0;border-bottom:2px solid #3a2830;background:none;text-align:left}
+#rows img{width:58px;flex:none}#rows span{flex:1;font:15px/1.3 var(--txt);color:var(--dim)}#rows b{display:block;font:18px/1.2 "Russo One",sans-serif;color:var(--cream)}
+#rows em{flex:none;font-style:normal;font-size:13px;color:var(--dim)}#rows .play{background:var(--sun);color:var(--ink);padding:5px 10px;border-radius:8px}#rows .new{color:#9fe07a}
+#wait{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:var(--ink);font-size:22px}
+#battle{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--ink);z-index:5}
+#battle canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:6px 16px;border-radius:12px;border:3px solid var(--cream);background:var(--ink);white-space:nowrap;pointer-events:none}
+.hud b{color:var(--sun);font-weight:400}.hud i{width:3px;height:18px;background:#5a4048;margin:0 4px}
+.bar{display:block;width:130px;height:14px;border-radius:7px;background:#4a3038;overflow:hidden}.bar u{display:block;height:100%;background:var(--sun)}
+.quit{position:absolute;left:12px;top:10px;min-height:44px;padding:0 14px;border:3px solid var(--cream);border-radius:12px;background:var(--ink)}
+.fire{position:absolute;right:20px;bottom:18px;width:150px;height:78px;border:4px solid var(--ink);border-radius:20px;background:#ef4a3a;box-shadow:inset 0 0 0 4px var(--cream);font-size:26px;color:#fff;touch-action:none}
+.fire:disabled{opacity:.45}
+.tools{position:absolute;left:16px;bottom:18px;display:flex;gap:10px;max-width:calc(100% - 200px)}
+.tools button{min-width:76px;min-height:62px;padding:6px 14px;border:4px solid var(--cream);border-radius:16px;background:var(--ink);font-size:17px;touch-action:none}.tools .on{background:var(--sun);color:var(--ink);border-color:var(--ink)}.tools .hold{font-size:26px}
+.say{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(500px,86%);max-height:94%;overflow:auto;padding:16px 20px;border:4px solid var(--cream);border-radius:18px;background:var(--ink)}
+.say p{margin:7px 0 0;font:16px/1.4 var(--txt)}.say p b{font:18px/1.25 "Russo One",sans-serif}
+.stars{list-style:none;margin:10px 0 0;padding:0;font:16px/1.3 var(--txt)}.stars li{padding:3px 0 3px 32px;background:url(art/ui_star.webp) 0 50%/24px no-repeat;opacity:.4}.stars .got{opacity:1}
+@media(max-width:360px){#prizes span{display:none}#prizes img{margin:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<link rel="stylesheet" href="ui.css"></head><body>
+<canvas id="map" tabindex="0" aria-label="Карта похода. Стрелки влево и вправо выбирают остановку."></canvas>
+<div id="top"><nav id="prizes" aria-label="Главы и украденные части гаража"></nav><div id="side"><button id="all">Все<br>бои</button><button id="mine">Гараж<span></span><b hidden></b></button></div></div>
+<div id="trip"><button id="menu">Меню</button><button id="hull"></button><button id="diary" hidden>Дневник <b></b></button></div>
+<div id="law" hidden></div>
+<section id="card" aria-label="Остановка" hidden></section>
+<div id="toast" role="status" hidden></div>
+<section id="list" aria-label="Все бои похода" hidden><div><h2>Все бои похода</h2><p>На развилках вторая дорога закрывается, поэтому за один поход все бои не увидеть.</p><button class="x" data-a="shut" aria-label="Закрыть">×</button><div id="rows"></div><div class="row"><button data-a="reset">Стереть всё и начать сначала</button></div></div></section>
+<div id="battle" hidden><canvas tabindex="0" aria-label="Поле боя"></canvas><div class="hud"></div><button class="quit" data-a="quit">Карта</button><div class="tools"></div><button class="fire" hidden>Огонь</button><div class="say" hidden></div></div>
+<div id="duel" hidden><canvas id="c" tabindex="0" aria-label="Карточный бой с боссом. Клавиши 1–4 выбирают карту, A и D едут, мышь целится, пробел стреляет."></canvas><div class="turn"><div class="say" hidden></div></div></div>
+<section id="gift" aria-label="Награда" hidden></section>
+<section id="garage" aria-label="Гараж" hidden>
+<h1>Гараж</h1><div class="purse"></div><nav class="tabs"></nav><button class="btn go road" data-a="shut">На карту</button>
+<main>
+<div class="scene"><canvas></canvas><button class="spot" data-spot="hero"></button><button class="spot" data-spot="shelf" aria-label="Трофеи боссов"></button><button class="spot" data-spot="map" aria-label="На карту похода"></button><button class="spot" data-spot="parts"></button><button class="spot" data-spot="tasks"></button><button class="spot" data-spot="deck"></button><button class="spot" data-spot="chest"></button><div class="bubble" hidden></div></div>
+<div class="hero" hidden><div class="plate"></div><div class="roster"></div><div class="sheet"><nav class="sub"></nav><div class="body"></div><div class="deal"></div></div></div>
+<div class="veil" hidden><button class="hide" data-a="hide" aria-label="Спрятать">×</button></div><div class="deckv" hidden></div>
+<div class="tasksv" hidden></div>
+</main>
+<div class="modal" hidden></div><div class="tell" role="status" hidden></div></section>
+<div id="wait">Загружаю карту <span id="pct"></span></div>
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="cards/cards.js"></script>
+<script src="story.js"></script>
+<script src="atlas.js"></script>
+<script src="foes.js"></script>
+<script src="deck.js"></script>
+<script src="battle.js"></script>
+<script src="hangar.js"></script>
+<script src="map.js"></script>
+<script>document.getElementById("menu").onclick=()=>{location.href="../index.html"}</script>
+</body></html>
