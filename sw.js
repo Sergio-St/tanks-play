@@ -19,7 +19,7 @@ self.addEventListener("fetch", event => {
   // Карточная игра лежит внутри этого же адреса и хранит себя сама.
   if (url.href.startsWith(self.registration.scope + "cards/"))
     return;
-  if (url.pathname.includes("/game/"))
+  if (url.pathname.includes("/game/") || url.pathname.includes("/StreamingAssets/"))
     event.respondWith(fromStore(event));
   else
     event.respondWith(fromNetwork(event));

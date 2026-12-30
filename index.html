@@ -2,17 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Tanks</title>
+  <title>Beasty Booms</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#2b1f54">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Tanks">
+  <meta name="apple-mobile-web-app-title" content="Beasty Booms">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="icon" href="icons/icon-192.png">
+  <!-- Карточка, которую мессенджер показывает под ссылкой. Адрес картинки обязан быть полным. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Beasty Booms: can you beat my score?">
+  <meta property="og:description" content="Same tank, same battle. Plays right in your browser, nothing to install.">
+  <meta property="og:image" content="https://sergio-st.github.io/tanks-play/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
     /* Чёрный фон виден по краям экрана и сливается с рамкой телефона. */
     html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none;
@@ -33,6 +41,8 @@
     #bar { width: 0; height: 100%; background: #ffc83d; border-radius: 6px; }
     #note, #install { font-size: 16px; padding: 0 20px; max-width: 520px; }
     #install { display: none; font-weight: normal; }
+    #counters { display: none; max-width: 520px; padding: 0 20px; font-size: 14px; font-weight: normal; line-height: 1.4; opacity: .85; }
+    #counters button { background: none; border: 0; padding: 8px 4px; color: #ffc83d; font: inherit; text-decoration: underline; }
     #turn { display: none; z-index: 2; }
     #short { display: none; position: fixed; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 340px;
       padding: 18px; border: 3px solid #fff3d6; border-radius: 16px; background: #2b1f54; color: #fff3d6;
@@ -47,10 +57,11 @@
   <div id="stage"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
   <div id="loading" class="cover">
     <img src="icons/icon-192.png" alt="">
-    <div>Tanks</div>
+    <div>Beasty Booms</div>
     <div id="track"><div id="bar"></div></div>
     <div id="note">Loading...</div>
     <div id="install">To play without browser bars: Share, then Add to Home Screen. Progress there is separate from this page.</div>
+    <div id="counters">The game sends usage data, such as battles played and buttons pressed, to Amplitude. It helps us make the game better. No name, no email. You can turn it off in Statistics or <button id="counters-off">right now</button></div>
   </div>
   <div id="short">
     <div>The game is not full screen. Turn your phone upright and back to fix it.</div>
@@ -60,11 +71,17 @@
     <img src="icons/icon-192.png" alt="">
     <div>Turn your phone sideways</div>
   </div>
+  <script src="counters.js"></script>
   <script>
+    // Вызов от друга приходит в адресе после решётки, его читает сама игра. Страница этот адрес не меняет.
     // Эти строки заполняет pack.mjs.
-    var build = {"version":"13","loader":"game/loader-9f6a3e44afb3.loader.js","data":"game/data-e80500ecd436.data.unityweb","framework":"game/framework-a97c611efb07.framework.js.unityweb","code":"game/code-87091688c397.wasm.unityweb"};
+    var build = {"version":"14","loader":"game/loader-b199e0882702.loader.js","data":"game/data-500e772fd03d.data.unityweb","framework":"game/framework-8aa78340b994.framework.js.unityweb","code":"game/code-7b9fcacf0e3c.wasm.unityweb","art":["StreamingAssets/Art/air_candy-557a136ce6.mp3","StreamingAssets/Art/air_city-2f2902a70b.mp3","StreamingAssets/Art/air_desert-7d927c7f29.mp3","StreamingAssets/Art/air_farm-0d1b41dc0f.mp3","StreamingAssets/Art/air_harbor-a5bf0e7e55.mp3","StreamingAssets/Art/air_jungle-23f5d6e508.mp3","StreamingAssets/Art/air_lava-1095f3bf23.mp3","StreamingAssets/Art/air_moon-bb41d530ee.mp3","StreamingAssets/Art/air_night-0a848ed429.mp3","StreamingAssets/Art/air_storm-ec834b4f9d.mp3","StreamingAssets/Art/air_swamp-d906f4b8de.mp3","StreamingAssets/Art/air_winter-a23fa5d127.mp3","StreamingAssets/Art/boss_frostbite-1e3abb782e.bin","StreamingAssets/Art/boss_idol-0779804cae.bin","StreamingAssets/Art/boss_kettle-294519ad49.bin","StreamingAssets/Art/boss_mole-278a757cc9.bin","StreamingAssets/Art/boss_owl-73736851fa.bin","StreamingAssets/Art/faces-3b44ca8383.bin","StreamingAssets/Art/foes-5ad021af84.bin","StreamingAssets/Art/mods-56106785c7.bin","StreamingAssets/Art/music-4ed7f38aa7.mp3","StreamingAssets/Art/road-4447992ffa.bin","StreamingAssets/Art/tank_aurora-842697fa63.bin","StreamingAssets/Art/tank_chef-59e700d6f9.bin","StreamingAssets/Art/tank_corsair-06b97a0f14.bin","StreamingAssets/Art/tank_granny-343dadb355.bin","StreamingAssets/Art/tank_hopper-dff6ccf80f.bin","StreamingAssets/Art/tank_santa-827d894204.bin","StreamingAssets/Art/tank_sheriff-231bb0174e.bin","StreamingAssets/Art/tank_volt-c9845d91ec.bin","StreamingAssets/Art/theme_candy-4788c70fde.bin","StreamingAssets/Art/theme_city-f55294bba1.bin","StreamingAssets/Art/theme_farm-3286ec1979.bin","StreamingAssets/Art/theme_harbor-1777073d42.bin","StreamingAssets/Art/theme_jungle-2d54f0e0f0.bin","StreamingAssets/Art/theme_lava-887b547944.bin","StreamingAssets/Art/theme_moon-b539a6e6a3.bin","StreamingAssets/Art/theme_night-5ea9cba502.bin","StreamingAssets/Art/theme_storm-84340578ff.bin","StreamingAssets/Art/theme_swamp-6339061212.bin","StreamingAssets/Art/theme_winter-99a6f4bbbf.bin"]};
     var note = document.getElementById("note");
     var canvas = document.getElementById("unity-canvas");
+    // Блокировщик рекламы может не пустить counters.js. Игра должна запуститься и без него.
+    var counters = window.tanksCounters || { open: function () {}, loaded: function () {}, failed: function () {} };
+    var started = Date.now();
+    counters.open(build.version);
 
     // Браузер может отказать в полном экране. Unity этот отказ не ловит и останавливает игру, поэтому ловим сами.
     if (canvas.requestFullscreen) {
@@ -100,8 +117,11 @@
     function keeper() {
       if (!("serviceWorker" in navigator))
         return Promise.resolve();
-      var ready = navigator.serviceWorker.register("sw.js").then(function () {
-        if (navigator.serviceWorker.controller)
+      var ready = navigator.serviceWorker.register("sw.js").then(function (registration) {
+        // Без сети проверить новую версию нельзя, тогда хватит той, что есть.
+        return registration.update().catch(function () { }).then(function () { return registration; });
+      }).then(function (registration) {
+        if (navigator.serviceWorker.controller && !registration.installing && !registration.waiting)
           return;
         return new Promise(function (resolve) { navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }); });
       }).catch(function (error) { console.log("No offline copy: " + error); });
@@ -118,6 +138,18 @@
       });
     }
 
+    // Картинки игра в первые минуты докачивает сама, а музыку карт только перед боем. Здесь по одному добираем остальное,
+    // чтобы потом всё работало без сети.
+    function storeArt() {
+      if (!navigator.serviceWorker || !navigator.serviceWorker.controller)
+        return;
+      build.art.reduce(function (before, path) {
+        return before.then(function () { return caches.match(path); }).then(function (stored) {
+          return stored || fetch(path).then(function (response) { return response.arrayBuffer(); });
+        });
+      }, Promise.resolve()).catch(function (error) { console.log("Art is not stored yet: " + error); });
+    }
+
     keeper().then(function () {
       return load(build.loader);
     }).then(function () {
@@ -127,7 +159,7 @@
         codeUrl: build.code,
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Tanks",
-        productName: "Tanks",
+        productName: "Beasty Booms",
         productVersion: build.version,
         // Файлы уже хранит sw.js, вторая копия в Unity заняла бы место на телефоне зря.
         cacheControl: function () { return "no-store"; }
@@ -135,14 +167,17 @@
         document.getElementById("bar").style.width = 100 * progress + "%";
       });
     }).then(function () {
+      counters.loaded(started);
       document.getElementById("loading").remove();
       if (navigator.storage && navigator.storage.persist)
         navigator.storage.persist();
       // Новая сборка запустилась, файлы прошлых можно стереть.
       if (navigator.serviceWorker && navigator.serviceWorker.controller)
-        navigator.serviceWorker.controller.postMessage({ keep: [build.loader, build.data, build.framework, build.code] });
+        navigator.serviceWorker.controller.postMessage({ keep: [build.loader, build.data, build.framework, build.code].concat(build.art) });
+      setTimeout(storeArt, 120000);
     }).catch(function (message) {
       note.textContent = message;
+      counters.failed(message);
     });
   </script>
 </body>
