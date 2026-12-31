@@ -5,7 +5,7 @@
   <title>Beasty Booms</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#17103a">
+  <meta name="theme-color" content="#24130f">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Beasty Booms">
@@ -37,21 +37,21 @@
     /* Unity сама ставит холсту размер, поэтому здесь нужен important. */
     #unity-canvas { display: block; width: 100% !important; height: 100% !important; outline: none; touch-action: none; }
     .cover { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 14px; background: #17103a; color: #fffaed; font: 28px "Beasty Sans", sans-serif; text-align: center; }
+      gap: 14px; background: #24130f; color: #fffaed; font: 28px "Beasty Sans", sans-serif; text-align: center; }
     .name { color: #ffd140; font-size: 36px; text-transform: uppercase; }
     .cover img { width: 96px; height: 96px; border-radius: 22px; }
-    #track { width: 260px; height: 16px; border: 3px solid #fffaed; border-radius: 10px; }
-    #bar { width: 0; height: 100%; background: #ffd140; border-radius: 6px; }
+    #track { width: 260px; height: 16px; border: 4px solid #5a3426; border-radius: 12px; background: #5a3426; }
+    #bar { width: 0; height: 100%; background: #ffd140; border-radius: 8px; }
     #note, #install { font-size: 16px; padding: 0 20px; max-width: 520px; }
     #install { display: none; }
     #counters { display: none; max-width: 520px; padding: 0 20px; font-size: 14px; line-height: 1.4; opacity: .85; }
     #counters button { background: none; border: 0; padding: 8px 4px; color: #ffd140; font: inherit; text-decoration: underline; }
     #turn { display: none; z-index: 2; }
     #short { display: none; position: fixed; z-index: 1; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 340px;
-      padding: 18px; border: 3px solid #fffaed; border-radius: 16px; background: #17103a; color: #fffaed;
+      padding: 18px; border: 3px solid #fffaed; border-radius: 16px; background: #24130f; color: #fffaed;
       font: 18px "Beasty Sans", sans-serif; text-align: center; }
     #short button { display: block; margin: 14px auto 0; padding: 12px 28px; border: 0; border-radius: 12px; background: #ffd140;
-      color: #17103a; font: 18px "Beasty Sans", sans-serif; }
+      color: #24130f; font: 18px "Beasty Sans", sans-serif; }
     /* Клавиатура и мышь поворот не нужны, поэтому просим о нём только на сенсорном экране. */
     @media (orientation: portrait) and (pointer: coarse) { #turn { display: flex; } }
   </style>
@@ -78,7 +78,7 @@
   <script>
     // Вызов от друга приходит в адресе после решётки, его читает сама игра. Страница этот адрес не меняет.
     // Эти строки заполняет pack.mjs.
-    var build = {"version":"16","loader":"game/loader-2df41346b1b8.loader.js","data":"game/data-923de37d31b0.data.unityweb","framework":"game/framework-960266761183.framework.js.unityweb","code":"game/code-a8878dc182f8.wasm.unityweb","art":["StreamingAssets/Art/air_candy-557a136ce6.mp3","StreamingAssets/Art/air_city-2f2902a70b.mp3","StreamingAssets/Art/air_desert-7d927c7f29.mp3","StreamingAssets/Art/air_farm-0d1b41dc0f.mp3","StreamingAssets/Art/air_geyser-6520c2864c.mp3","StreamingAssets/Art/air_harbor-a5bf0e7e55.mp3","StreamingAssets/Art/air_jungle-23f5d6e508.mp3","StreamingAssets/Art/air_lava-1095f3bf23.mp3","StreamingAssets/Art/air_moon-bb41d530ee.mp3","StreamingAssets/Art/air_night-0a848ed429.mp3","StreamingAssets/Art/air_reef-4c6d51d6db.mp3","StreamingAssets/Art/air_sky-e81e9af66e.mp3","StreamingAssets/Art/air_storm-ec834b4f9d.mp3","StreamingAssets/Art/air_swamp-d906f4b8de.mp3","StreamingAssets/Art/air_winter-a23fa5d127.mp3","StreamingAssets/Art/boss_crusher-cfe3570d59.bin","StreamingAssets/Art/boss_frostbite-1e3abb782e.bin","StreamingAssets/Art/boss_gobbler-6932e16206.bin","StreamingAssets/Art/boss_idol-0779804cae.bin","StreamingAssets/Art/boss_kettle-294519ad49.bin","StreamingAssets/Art/boss_kraken-a19b410dea.bin","StreamingAssets/Art/boss_mole-278a757cc9.bin","StreamingAssets/Art/boss_mothership-1229cc723c.bin","StreamingAssets/Art/boss_owl-73736851fa.bin","StreamingAssets/Art/boss_toadstill-2e48b1826a.bin","StreamingAssets/Art/faces-a7530581b5.bin","StreamingAssets/Art/foes-5ad021af84.bin","StreamingAssets/Art/mods-56106785c7.bin","StreamingAssets/Art/music-4ed7f38aa7.mp3","StreamingAssets/Art/road-8dab4a3ea5.bin","StreamingAssets/Art/tank_aurora-842697fa63.bin","StreamingAssets/Art/tank_chef-59e700d6f9.bin","StreamingAssets/Art/tank_corsair-06b97a0f14.bin","StreamingAssets/Art/tank_granny-343dadb355.bin","StreamingAssets/Art/tank_hopper-dff6ccf80f.bin","StreamingAssets/Art/tank_santa-827d894204.bin","StreamingAssets/Art/tank_sheriff-231bb0174e.bin","StreamingAssets/Art/tank_volt-c9845d91ec.bin","StreamingAssets/Art/theme_candy-4788c70fde.bin","StreamingAssets/Art/theme_city-f55294bba1.bin","StreamingAssets/Art/theme_farm-3286ec1979.bin","StreamingAssets/Art/theme_geyser-70cf84fdd0.bin","StreamingAssets/Art/theme_harbor-1777073d42.bin","StreamingAssets/Art/theme_jungle-2d54f0e0f0.bin","StreamingAssets/Art/theme_lava-887b547944.bin","StreamingAssets/Art/theme_moon-b539a6e6a3.bin","StreamingAssets/Art/theme_night-5ea9cba502.bin","StreamingAssets/Art/theme_reef-88bf3c3a1b.bin","StreamingAssets/Art/theme_sky-d8de5dcbc7.bin","StreamingAssets/Art/theme_storm-84340578ff.bin","StreamingAssets/Art/theme_swamp-6339061212.bin","StreamingAssets/Art/theme_winter-99a6f4bbbf.bin"]};
+    var build = {"version":"17","loader":"game/loader-249008925fd0.loader.js","data":"game/data-06fc7ce47275.data.unityweb","framework":"game/framework-7dfcf116f439.framework.js.unityweb","code":"game/code-c4e796fd653f.wasm.unityweb","art":["StreamingAssets/Art/air_candy-557a136ce6.mp3","StreamingAssets/Art/air_city-2f2902a70b.mp3","StreamingAssets/Art/air_desert-7d927c7f29.mp3","StreamingAssets/Art/air_farm-0d1b41dc0f.mp3","StreamingAssets/Art/air_geyser-6520c2864c.mp3","StreamingAssets/Art/air_harbor-a5bf0e7e55.mp3","StreamingAssets/Art/air_jungle-23f5d6e508.mp3","StreamingAssets/Art/air_lava-1095f3bf23.mp3","StreamingAssets/Art/air_moon-bb41d530ee.mp3","StreamingAssets/Art/air_night-0a848ed429.mp3","StreamingAssets/Art/air_reef-4c6d51d6db.mp3","StreamingAssets/Art/air_sky-e81e9af66e.mp3","StreamingAssets/Art/air_storm-ec834b4f9d.mp3","StreamingAssets/Art/air_swamp-d906f4b8de.mp3","StreamingAssets/Art/air_winter-a23fa5d127.mp3","StreamingAssets/Art/boss_cake-734c84b73e.bin","StreamingAssets/Art/boss_crusher-cfe3570d59.bin","StreamingAssets/Art/boss_drum-dd046d6e1d.bin","StreamingAssets/Art/boss_frostbite-8efde3d4df.bin","StreamingAssets/Art/boss_gobbler-6932e16206.bin","StreamingAssets/Art/boss_idol-bab57a12b5.bin","StreamingAssets/Art/boss_kettle-b7203d9e7d.bin","StreamingAssets/Art/boss_kraken-a19b410dea.bin","StreamingAssets/Art/boss_mole-278a757cc9.bin","StreamingAssets/Art/boss_moray-8d0e8fcf79.bin","StreamingAssets/Art/boss_mothership-1229cc723c.bin","StreamingAssets/Art/boss_owl-4a1877517d.bin","StreamingAssets/Art/boss_toadstill-2e48b1826a.bin","StreamingAssets/Art/boss_tortoise-83431f6e9c.bin","StreamingAssets/Art/boss_wheel-f399ebd1e6.bin","StreamingAssets/Art/faces-6116b50724.bin","StreamingAssets/Art/foes-97337c551f.bin","StreamingAssets/Art/mods-56106785c7.bin","StreamingAssets/Art/music-4ed7f38aa7.mp3","StreamingAssets/Art/road-91b442b45b.bin","StreamingAssets/Art/tank_aurora-26343da173.bin","StreamingAssets/Art/tank_chef-517dfea4e5.bin","StreamingAssets/Art/tank_corsair-f47f91eb31.bin","StreamingAssets/Art/tank_granny-bf00201dff.bin","StreamingAssets/Art/tank_hopper-ac721756ed.bin","StreamingAssets/Art/tank_santa-84d0d7a339.bin","StreamingAssets/Art/tank_sheriff-6f7880b3de.bin","StreamingAssets/Art/tank_volt-8cba019eda.bin","StreamingAssets/Art/theme_candy-2b626cc915.bin","StreamingAssets/Art/theme_city-c1bfdeb135.bin","StreamingAssets/Art/theme_farm-f3e013dd5c.bin","StreamingAssets/Art/theme_geyser-70cf84fdd0.bin","StreamingAssets/Art/theme_harbor-96d79f428c.bin","StreamingAssets/Art/theme_jungle-4bad6b89ff.bin","StreamingAssets/Art/theme_lava-3f31dc0b76.bin","StreamingAssets/Art/theme_moon-4e8da5338f.bin","StreamingAssets/Art/theme_night-b665d56462.bin","StreamingAssets/Art/theme_reef-88bf3c3a1b.bin","StreamingAssets/Art/theme_sky-d8de5dcbc7.bin","StreamingAssets/Art/theme_storm-84340578ff.bin","StreamingAssets/Art/theme_swamp-6339061212.bin","StreamingAssets/Art/theme_winter-99a6f4bbbf.bin"]};
     var note = document.getElementById("note");
     var canvas = document.getElementById("unity-canvas");
     // Блокировщик рекламы может не пустить counters.js. Игра должна запуститься и без него.
